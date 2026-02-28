@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from core.database import connect_to_mongo, close_mongo_connection
 from routers.auth_router import router as auth_router
+from routers.market_router import router as market_router
+from routers.portfolio_router import router as portfolio_router
 
 app = FastAPI(
     title="FinTrack Pro API",
@@ -19,10 +21,14 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(market_router)
+app.include_router(portfolio_router)
 
 @app.on_event("startup")
 async def startup_db_client():
     await connect_to_mongo()
+
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
