@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from core.database import connect_to_mongo, close_mongo_connection
+from routers.auth_router import router as auth_router
 
 app = FastAPI(
     title="FinTrack Pro API",
@@ -17,6 +18,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
+
 @app.on_event("startup")
 async def startup_db_client():
     await connect_to_mongo()
@@ -28,4 +31,5 @@ async def shutdown_db_client():
 @app.get("/")
 async def root():
     return {"message": "Welcome to FinTrack Pro API"}
+
 
