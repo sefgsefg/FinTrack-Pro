@@ -1,0 +1,7 @@
+fastapi[all]
+motor
+pydantic[email]
+passlib[bcrypt]
+python-jose[cryptography]
+uvicorn[standard]
+python-dotenv
